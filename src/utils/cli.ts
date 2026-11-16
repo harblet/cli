@@ -1,6 +1,9 @@
+import type { ProcessResult } from 'zodline';
 import { defineConfig, processConfig } from 'zodline';
+import { ensureAuthentication } from './authentication.js';
 import type { CommandRegistry } from './command-registry.js';
 import { loadCommands, resolveArgv } from './command-registry.js';
+import type { Command } from './command.js';
 import { printError, resolveCliError } from './error-mapping.js';
 import { ExitCode } from './errors.js';
 
@@ -20,7 +23,10 @@ export async function runCli(
     const { args, command, options } = processConfig(
       defineConfig({ commands, meta }),
       resolvedArgv,
-    );
+    ) as ProcessResult<Command>;
+    if (command.authentication === 'required') {
+      await ensureAuthentication();
+    }
     await command.action(options, args);
     return ExitCode.Success;
   } catch (error) {

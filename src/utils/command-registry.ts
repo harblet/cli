@@ -1,7 +1,4 @@
-import type { CommandDefinition } from 'zodline';
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- A narrower type rejects zodline commands with options or args.
-export type Command = CommandDefinition<any, any>;
+import type { Command } from './command.js';
 
 export type CommandRegistry = Record<
   string,

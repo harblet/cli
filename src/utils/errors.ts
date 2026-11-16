@@ -117,6 +117,17 @@ export class NotLoggedInError extends CliError {
   }
 }
 
+export class SessionEndedError extends CliError {
+  constructor() {
+    super({
+      code: 'session_ended',
+      exitCode: ExitCode.NotLoggedIn,
+      fix: 'Run "harblet login" to log in again.',
+      message: 'Your session has expired or was ended.',
+    });
+  }
+}
+
 export class UnexpectedError extends CliError {
   constructor(cause: unknown) {
     super({
