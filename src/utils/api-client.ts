@@ -12,13 +12,17 @@ import { readUserConfig } from './user-config.js';
 
 const UNAUTHORIZED_STATUS = 401;
 
-export async function fetchApi<TResponse>(path: string): Promise<TResponse> {
+export async function fetchApi<TResponse>(
+  path: string,
+  { method = 'GET' }: { method?: 'GET' | 'POST' } = {},
+): Promise<TResponse> {
   const token = readToken();
   const { url } = readUserConfig();
   if (token === undefined || url === undefined) {
     throw new NotLoggedInError();
   }
   const response = await fetch(`${url}/api${path}`, {
+    method,
     headers: { 'Authorization': `Bearer ${token}`, 'User-Agent': USER_AGENT },
   }).catch((cause: unknown) => {
     throw new UnreachableError(url, { cause });

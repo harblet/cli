@@ -18,6 +18,7 @@ harblet whoami
 harblet project list
 harblet service list --project blog
 harblet service get --project blog --service web
+harblet service deploy --project blog --service web   # follows the logs, exits 1 if the deployment fails
 harblet logout
 harblet --help                                     # every command, and <command> --help for its options
 ```

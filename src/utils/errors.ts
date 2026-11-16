@@ -61,6 +61,28 @@ export class ApiError extends CliError {
   }
 }
 
+export class DeploymentCancelledError extends CliError {
+  constructor() {
+    super({
+      code: 'deployment_cancelled',
+      exitCode: ExitCode.Error,
+      fix: 'Run the command again to deploy.',
+      message: 'The deployment was cancelled.',
+    });
+  }
+}
+
+export class DeploymentFailedError extends CliError {
+  constructor(reason: string | null) {
+    super({
+      code: 'deployment_failed',
+      exitCode: ExitCode.Error,
+      fix: 'The version before it keeps running. Fix the cause and run the command again.',
+      message: reason ?? 'The deployment failed.',
+    });
+  }
+}
+
 export class InvalidConfigError extends CliError {
   constructor(filePath: string) {
     super({
