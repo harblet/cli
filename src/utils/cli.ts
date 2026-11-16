@@ -17,7 +17,7 @@ export async function runCli(
   commandRegistry: CommandRegistry,
   { argv, meta }: { argv: string[]; meta: CliMeta },
 ): Promise<ExitCode> {
-  const resolvedArgv = resolveArgv(argv);
+  const resolvedArgv = resolveArgv(argv, Object.keys(commandRegistry));
   try {
     const commands = await loadCommands(commandRegistry, resolvedArgv);
     const { args, command, options } = processConfig(

@@ -15,6 +15,9 @@ It requires Node.js 22 or later.
 ```sh
 harblet login --url https://harblet.example.com   # approve a one-time code in the browser
 harblet whoami
+harblet project list
+harblet service list --project blog
+harblet service get --project blog --service web
 harblet logout
 harblet --help                                     # every command, and <command> --help for its options
 ```

@@ -26,13 +26,21 @@ export async function loadCommands(
   return Object.fromEntries(loadedEntries);
 }
 
-export function resolveArgv(argv: string[]): string[] {
+export function resolveArgv(argv: string[], commandNames: string[]): string[] {
   const expandedArgv = argv.map(arg => SHORT_FLAG_EXPANSIONS[arg] ?? arg);
   if (expandedArgv.includes('--version')) {
     return ['--version'];
   }
-  return resolveCommandWords(expandedArgv).length === 0
-    ? ['--help']
+  const [noun, ...otherWords] = resolveCommandWords(expandedArgv);
+  if (noun === undefined) {
+    return ['--help'];
+  }
+  const isNounAlone =
+    otherWords.length === 0 &&
+    !commandNames.includes(noun) &&
+    commandNames.some(name => name.startsWith(`${noun} `));
+  return isNounAlone && !expandedArgv.includes('--help')
+    ? [...expandedArgv, '--help']
     : expandedArgv;
 }
 

@@ -31,6 +31,17 @@ export class CliError extends Error {
   }
 }
 
+export class AmbiguousNameError extends CliError {
+  constructor(message: string, { fix }: { fix: string }) {
+    super({
+      code: 'ambiguous_name',
+      exitCode: ExitCode.InvalidParameter,
+      fix,
+      message,
+    });
+  }
+}
+
 export class ApiError extends CliError {
   constructor({
     code,
@@ -91,6 +102,17 @@ export class LoginExpiredError extends CliError {
       exitCode: ExitCode.Error,
       fix: 'Run "harblet login" again and approve the code before it expires.',
       message: 'The login code expired before it was approved.',
+    });
+  }
+}
+
+export class MissingParameterError extends CliError {
+  constructor(flag: string, { fix }: { fix: string }) {
+    super({
+      code: 'missing_parameter',
+      exitCode: ExitCode.InvalidParameter,
+      fix,
+      message: `The command needs ${flag}.`,
     });
   }
 }
@@ -159,6 +181,17 @@ export class UnreachableError extends CliError {
       exitCode: ExitCode.Error,
       fix: 'Check the URL and that your Harblet is running.',
       message: `${url} cannot be reached.`,
+    });
+  }
+}
+
+export class UnknownNameError extends CliError {
+  constructor(message: string, { fix }: { fix: string }) {
+    super({
+      code: 'unknown_name',
+      exitCode: ExitCode.InvalidParameter,
+      fix,
+      message,
     });
   }
 }
