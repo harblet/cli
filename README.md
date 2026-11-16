@@ -10,12 +10,22 @@ npm install --global harblet
 
 It requires Node.js 22 or later.
 
+## Usage
+
+```sh
+harblet login --url https://harblet.example.com   # approve a one-time code in the browser
+harblet logout
+harblet --help                                     # every command, and <command> --help for its options
+```
+
+`login` keeps the address of your Harblet in `config.json` and the token in your system's keychain, or in `config.json` where no keychain is available.
+
 ## Development
 
 ```sh
 npm install
 npm run verify
-node dist/index.js
+node dist/index.js --help
 ```
 
 ## License

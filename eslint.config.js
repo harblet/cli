@@ -16,7 +16,7 @@ export default defineConfig(
       'import-x/no-extraneous-dependencies': [
         'error',
         {
-          devDependencies: ['**/*.test.ts', '**/*.config.*'],
+          devDependencies: ['**/*.config.*'],
         },
       ],
       'import-x/order': ['error', { alphabetize: { order: 'asc' } }],
@@ -29,12 +29,6 @@ export default defineConfig(
     },
     settings: {
       'import-x/resolver-next': [createTypeScriptImportResolver()],
-    },
-  },
-  {
-    files: ['**/*.test.ts'],
-    rules: {
-      'max-lines-per-function': 'off',
     },
   },
 );
