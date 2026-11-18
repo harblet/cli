@@ -77,7 +77,7 @@ export class DeploymentFailedError extends CliError {
     super({
       code: 'deployment_failed',
       exitCode: ExitCode.Error,
-      fix: 'The version before it keeps running. Fix the cause and run the command again.',
+      fix: 'Fix the cause and run the command again.',
       message: reason ?? 'The deployment failed.',
     });
   }
